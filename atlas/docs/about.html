@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About the data · Civic Opportunity Atlas</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="wrap" style="max-width:760px">
+    <section class="place-head">
+      <h1>About the data</h1>
+      <p class="lede muted">What this site shows, how to read it, and what it can't tell you.</p>
+    </section>
+
+    <h2>Who this is for</h2>
+    <ul class="audiences">
+      <li><span class="emoji" aria-hidden="true">🌱</span><div><b>Foundations</b> deciding where and how to invest in civic life</div></li>
+      <li><span class="emoji" aria-hidden="true">🎓</span><div><b>Universities</b> building community partnerships</div></li>
+      <li><span class="emoji" aria-hidden="true">🏛️</span><div><b>State and local governments</b> planning civic engagement strategy</div></li>
+      <li><span class="emoji" aria-hidden="true">📣</span><div><b>Organizers</b> who want to understand their community and bring others into the conversation</div></li>
+      <li><span class="emoji" aria-hidden="true">🏘️</span><div><b>Community members</b>, reached through all of the above by shared links, QR codes, and printed profiles</div></li>
+    </ul>
+
+    <h2>What "civic opportunity" means here</h2>
+    <p>A nonprofit organization offers a civic opportunity if its IRS tax return or its website describes at least one of four ways for people to take part:</p>
+    <ul>
+      <li><b>Membership:</b> people can join.</li>
+      <li><b>Volunteering:</b> people can give their time.</li>
+      <li><b>Public events:</b> gatherings open to the community.</li>
+      <li><b>Civic and political action:</b> advocacy, organizing, voter engagement, and similar activities.</li>
+    </ul>
+    <p>Each organization is also assigned one of 15 kinds (religious, youth, arts and cultural, community, social and fraternal, education, healthcare, economic, housing, professional, unions, foundations, hobby and sports, research and think tanks, and political) by a model trained on organizations' own descriptions. When no kind could be identified, the site shows it as <b>"Type not identified"</b>. It never leaves these organizations out, so the numbers always add up.</p>
+
+    <h2>How to read the numbers</h2>
+    <ul>
+      <li><b>Counts</b> are numbers of organizations. Local chapters of the same national network in one place count once.</li>
+      <li><b>Per 10,000 residents</b> rates are smoothed. Very small places get pulled toward the national rate so a handful of organizations doesn't produce an extreme number.</li>
+      <li><b>Similar places</b> are the 10 places most like this one in population size, rurality, poverty, education, broadband access, unemployment, single-parent households, and racial and ethnic makeup. They are never matched on civic opportunity itself.</li>
+      <li><b>More / fewer than similar places</b> means at least a third more, or a quarter fewer, per resident than the typical similar place. For a single kind of organization the bar is higher (twice as many, or half). A comparison needs about five organizations on one side; below that the site says the numbers are too small.</li>
+      <li><b>Confidence</b> on each observation reflects how many organizations it rests on and how many have no identified type.</li>
+    </ul>
+
+    <h2>What the data can't tell you</h2>
+    <ul>
+      <li><b>What a community wants or needs.</b> Fewer organizations listing something isn't the same as people wanting more of it. Only conversations with people there can tell you that.</li>
+      <li><b>Activity that isn't written down.</b> An organization that doesn't describe an opportunity in its tax return or on a website counts as not offering it.</li>
+      <li><b>Informal civic life.</b> Neighbors, mutual aid, congregations without nonprofit records, schools, and local government aren't captured.</li>
+      <li><b>Change or impact.</b> The data is one snapshot. It can't show trends or whether any program made a difference.</li>
+      <li><b>Specific organizations.</b> Records are de-identified (no names, tax IDs, or street addresses), so the site shows kinds of organizations only. Organizations that use a P.O. box as their mailing address are left out, because their location is uncertain.</li>
+    </ul>
+
+    <h2 id="learning">How the site is designed for learning</h2>
+    <p>The place pages draw on these learning patterns:</p>
+    <ul>
+      <li><b>orientation:</b> the Look → Compare → Discuss path at the top of each place page, with why each step matters.</li>
+      <li><b>teaser</b> and <b>aha moment:</b> "Guess first" asks which kinds of organizations you expect to lead, then shows the answer, so expectations meet the data.</li>
+      <li><b>reveal:</b> "How these numbers are made" opens up the steps from IRS records to websites to the comparisons you see.</li>
+      <li><b>compare &amp; contrast:</b> every place is set beside the 10 places most like it.</li>
+      <li><b>open ended questions:</b> every observation comes with a question that has no single right answer.</li>
+    </ul>
+    <p class="muted">Pattern names are from <a href="https://learning-patterns.com">Learning Patterns</a> by <a href="https://timklapdor.com">Tim Klapdor</a>, licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. The descriptions above are our own and say how this site applies each pattern.</p>
+
+    <h2 id="sources">Data sources</h2>
+    <ul>
+      <li><b>Civic opportunity and organization types:</b> MapAgora datasets (Kim, de Vries &amp; Han 2025), <a href="https://doi.org/10.7910/DVN/IRCA7C">doi:10.7910/DVN/IRCA7C</a>. MapAgora is built from the IRS Exempt Organizations Business Master File, IRS Form 990 filings, and text from organizations' websites. Counts on this site are recomputed from MapAgora's de-identified organization-level file using the same rules as its published county and ZIP code files.</li>
+      <li><b>Population and community conditions</b> (poverty, broadband, education, unemployment, single-parent households, racial and ethnic minority share): U.S. Census Bureau, <a href="https://www.census.gov/programs-surveys/acs">American Community Survey</a> 2017–2021 5-year estimates, as included in MapAgora.</li>
+      <li><b>Metro, small town, and rural labels:</b> U.S. Department of Agriculture, Economic Research Service, <a href="https://www.ers.usda.gov/data-products/rural-urban-continuum-codes/">Rural-Urban Continuum Codes</a> (2013), from its county classifications file. Codes 1–3 are shown as metro, 4–7 as small town, and 8–9 as rural. A ZIP code takes the label of its county.</li>
+      <li><b>ZIP codes and their counties:</b> U.S. Census Bureau, <a href="https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html">2020 ZCTA-to-county relationship file</a>. Each ZIP code is assigned to the county holding most of its land.</li>
+      <li><b>Boundaries</b> (used to find neighboring places, not drawn on this site): U.S. Census Bureau <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">cartographic boundary files</a> for counties, states, and 2020 ZIP Code Tabulation Areas.</li>
+      <li><b>Town names for ZIP codes:</b> the most common mailing city among the organizations in each ZIP code, from the IRS records in MapAgora.</li>
+    </ul>
+    <p class="muted">Colors use the "Smith" palette from <a href="https://github.com/BlakeRMills/MoMAColors">MoMAColors</a> by Blake R. Mills (MIT License).</p>
+
+    <h2>More questions about the data?</h2>
+    <p>The data, methods, and validation are documented in full elsewhere:</p>
+    <ul>
+      <li><a href="https://www.nature.com/articles/s41597-025-05353-6">Data paper</a>: Kim, J.Y., de Vries, M., &amp; Han, H. (2025). MapAgora, civic opportunity datasets for the study of American local politics and public policy. <i>Scientific Data</i>, 12, 1162.</li>
+      <li><a href="https://doi.org/10.7910/DVN/IRCA7C">Harvard Dataverse</a> and <a href="https://github.com/snfagora/american_civic_opportunity_datasets">GitHub</a>: the datasets and code.</li>
+      <li><a href="https://snfagora.github.io/modern_agora_dashboard/#about">Mapping the Modern Agora</a>: the research project, its findings, and papers.</li>
+      <li><a href="https://www.nature.com/articles/s41562-023-01743-1">de Vries, Kim &amp; Han (2024)</a>, "The unequal landscape of civic opportunity in America," <i>Nature Human Behaviour</i>.</li>
+    </ul>
+
+    <h2 id="cite">How to cite</h2>
+    <p class="panel">Kim, J.Y., de Vries, M., &amp; Han, H. (2025). MapAgora, civic opportunity datasets for the study of American local politics and public policy. <i>Scientific Data</i>, 12, 1162. https://doi.org/10.1038/s41597-025-05353-6. Data: https://doi.org/10.7910/DVN/IRCA7C.</p>
+
+    <h2>Who made this</h2>
+    <p><a href="https://jaeyk.github.io/">Jae Yeon Kim</a> (UNC Chapel Hill), <a href="https://snfagora.jhu.edu/person/milan-de-vries/">Milan de Vries</a> (SNF Agora Institute, Johns Hopkins University), and <a href="https://www.hahriehan.com/">Hahrie Han</a> (SNF Agora Institute, Johns Hopkins University). The MapAgora data was built at the SNF Agora Institute. Contact: <a href="mailto:jaekim@unc.edu">jaekim@unc.edu</a>.</p>
+    <p class="muted" id="built"></p>
+  </main>
+  <footer class="site-footer"></footer>
+  <script type="module">
+    import { chrome, getJSON } from "./assets/common.js";
+    chrome("about.html");
+    getJSON("data/meta.json").then((m) => { document.getElementById("built").textContent = `Site data built ${m.built}.`; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Civic Opportunity Atlas</title>
+  <meta name="description" content="See what kinds of civic opportunity exist in your county or ZIP code, how much, and which kinds of organizations offer them.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>See how civic life works where you live, and who makes it happen.</h1>
+      <p class="lede">For any U.S. county or ZIP code: what kinds of civic opportunity exist, how much of each, and which kinds of organizations offer them, compared with places like it.</p>
+      <div class="search">
+        <label for="q" class="muted" style="display:block;margin-bottom:6px">Enter a ZIP code, town, or county</label>
+        <input id="q" type="search" autocomplete="off" placeholder="e.g. 94612, Oakland, or Alameda County">
+      </div>
+    </section>
+
+    <section aria-labelledby="who">
+      <h2 id="who">Start with what you're trying to do</h2>
+      <div class="doors">
+        <a class="door" href="state.html?for=foundation">
+          <strong><span class="emoji" aria-hidden="true">🌱</span>I work at a foundation</strong>
+          <span>Compare places with others like them and see where kinds of opportunity are less common.</span>
+          <em>Compare places →</em>
+        </a>
+        <a class="door" href="area.html?for=university">
+          <strong><span class="emoji" aria-hidden="true">🎓</span>I work at a university</strong>
+          <span>Profile the area around your campus and see which kinds of organizations offer what nearby.</span>
+          <em>Combine your campus ZIP codes →</em>
+        </a>
+        <a class="door" href="state.html?for=government">
+          <strong><span class="emoji" aria-hidden="true">🏛️</span>I work in government</strong>
+          <span>See every county and ZIP code in your state, alongside local conditions. Export for planning.</span>
+          <em>View your state →</em>
+        </a>
+        <a class="door" href="#q" id="door-organizer">
+          <strong><span class="emoji" aria-hidden="true">📣</span>I'm an organizer</strong>
+          <span>Look up your place, then print its profile or share it with a link or QR code.</span>
+          <em>Find your place →</em>
+        </a>
+      </div>
+      <p class="reach"><span class="emoji" aria-hidden="true">🏘️</span><b>Community members</b> are reached through all four: shared links, QR codes, and printed profiles that work on a phone or on paper.</p>
+    </section>
+
+    <section aria-labelledby="learn">
+      <h2 id="learn">What you'll learn</h2>
+      <p class="section-intro">Four kinds of civic opportunity, as described in nonprofit organizations' IRS tax returns and websites:</p>
+      <div class="strip">
+        <div class="tile"><b><span class="emoji" aria-hidden="true">🤝</span>Membership</b><span class="muted">Groups you can join</span></div>
+        <div class="tile"><b><span class="emoji" aria-hidden="true">🙌</span>Volunteering</b><span class="muted">Ways to give time</span></div>
+        <div class="tile"><b><span class="emoji" aria-hidden="true">📅</span>Public events</b><span class="muted">Gatherings open to the community</span></div>
+        <div class="tile"><b><span class="emoji" aria-hidden="true">📢</span>Civic &amp; political action</b><span class="muted">Advocacy, organizing, voting drives</span></div>
+      </div>
+      <p class="section-intro" style="margin-top:1rem">…and which of 15 kinds of organizations offer each one: religious, youth, arts and cultural, community, social and fraternal, and more.</p>
+      <div class="note" id="example">
+        <b>For example:</b> <span id="example-text">Loading an example…</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="limits">
+      <h2 id="limits">What the data can and can't tell you</h2>
+      <div class="note">
+        <ul>
+          <li><b>Formal organizations.</b> It counts registered nonprofit organizations and the opportunities they describe. Civic life that runs through informal groups, schools, or local government isn't captured.</li>
+          <li><b>Based on tax returns and websites.</b> An organization that doesn't describe an opportunity in its IRS tax return or on a website counts as not offering it.</li>
+          <li><b>One snapshot.</b> It shows how things look at one point in time, not change or impact.</li>
+          <li><b>No names.</b> Records are de-identified, so the site shows kinds of organizations, never specific ones.</li>
+          <li><b>Some types are unknown.</b> About 4 in 10 organizations offering opportunities have no identified type.</li>
+        </ul>
+        <p style="margin:.8rem 0 0">Where the data comes from: <a href="about.html#sources">data sources</a>. More questions? See <a href="about.html">About the data</a>, the <a href="https://www.nature.com/articles/s41597-025-05353-6">data paper</a>, and the <a href="https://doi.org/10.7910/DVN/IRCA7C">data repository</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+
+  <script type="module">
+    import { chrome, attachSearch, placeURL, getPlace } from "./assets/common.js";
+    chrome("index.html");
+    const q = document.getElementById("q");
+    attachSearch(q, (r) => { location.href = placeURL(r.id); });
+    document.getElementById("door-organizer").addEventListener("click", (e) => {
+      e.preventDefault(); q.focus(); q.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    getPlace("c06001").then((p) => {
+      const f = p.findings;
+      document.getElementById("example-text").innerHTML =
+        `${f[0]} ${f[2] || ""} <a href="place.html?id=${p.id}">See the full profile for ${p.name} →</a>`;
+    }).catch(() => { document.getElementById("example").classList.add("hidden"); });
+  </script>
+</body>
+</html>

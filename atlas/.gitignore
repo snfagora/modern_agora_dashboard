@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Django
+/staticfiles/
+/media/
+*.sqlite3
+.env
+
+# Large data fetched by get_full_data.sh (MapAgora, Harvard Dataverse)
+/raw_data/mapagora_full/
+# Census boundary files cached by scripts
+/raw_data/geo/
+
+# Generated analysis outputs (re-create with scripts/)
+/outputs/
+
+# Pipeline build output (python -m pipeline.build)
+/data/processed/
