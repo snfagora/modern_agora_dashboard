@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore a state · Civic Opportunity Atlas</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="wrap">
+    <section class="place-head">
+      <h1>Explore a state</h1>
+      <p class="section-intro">Every county or ZIP code in a state: how many organizations list ways to get involved, how that compares with similar places, and local conditions alongside. Click any place for its full profile.</p>
+      <div class="for-banner hidden" id="for"></div>
+      <div class="controls">
+        <label>State<select id="st"></select></label>
+        <label>Show<select id="level"><option value="counties">Counties</option><option value="zips">ZIP codes</option></select></label>
+        <label>Area type<select id="rural"><option value="">All</option><option>Metro</option><option>Small town</option><option>Rural</option></select></label>
+        <div class="field"><span>Kinds of organization</span><details id="types"></details></div>
+        <label>Color the map by
+          <select id="measure">
+            <option value="vs_any">Any way to get involved</option>
+            <option value="vs_membership">Membership</option>
+            <option value="vs_volunteer">Volunteering</option>
+            <option value="vs_events">Public events</option>
+            <option value="vs_take_action">Civic &amp; political action</option>
+          </select></label>
+        <label>Name contains<input type="text" id="name" placeholder="Filter by name"></label>
+        <label class="check"><input type="checkbox" id="only"> Only list places where this is less common than in similar places</label>
+      </div>
+      <p class="type-note muted hidden" id="type-note"></p>
+    </section>
+
+    <div class="stats" id="stats"></div>
+
+    <section aria-labelledby="h-map">
+      <h2 id="h-map">Map</h2>
+      <p class="section-intro">Each place is shaded by how many <b id="map-noun">organizations</b> list <b id="map-measure">a way to get involved</b> per resident, compared with the 10 places most similar to it. Tap or hover for details; click to open a place.</p>
+      <p class="takeaway" id="takeaway"></p>
+      <div class="panel map" id="map"><p class="loading">Loading map…</p></div>
+      <div class="legend" id="map-legend"></div>
+      <p class="source muted">Sources: Civic opportunity: <a href="https://doi.org/10.7910/DVN/IRCA7C">MapAgora</a> (Kim, de Vries &amp; Han 2025); population and community conditions: U.S. Census Bureau, American Community Survey 2017–2021; boundaries: U.S. Census Bureau cartographic boundary files. <a href="about.html#sources">All data sources</a></p>
+    </section>
+
+    <section aria-labelledby="h-table">
+      <h2 id="h-table">All places</h2>
+      <p class="section-intro">"vs. similar places" is this place's rate divided by the median of its 10 most similar places: 1.0× is typical, 0.5× is half. Blank means too small to compare. Click a column to sort.</p>
+      <div class="actions no-print" style="margin:0 0 10px"><button class="btn" id="csv">Download this list (CSV)</button><span class="muted" id="count" style="align-self:center"></span></div>
+      <div class="table-scroll"><table class="data" id="table"></table></div>
+      <p class="source muted">Sources: Civic opportunity: <a href="https://doi.org/10.7910/DVN/IRCA7C">MapAgora</a> (Kim, de Vries &amp; Han 2025); population and community conditions: U.S. Census Bureau, American Community Survey 2017–2021; metro / small town / rural: USDA ERS Rural-Urban Continuum Codes (2013). <a href="about.html#sources">All data sources</a></p>
+    </section>
+  </main>
+  <footer class="site-footer"></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script type="module" src="assets/state.js"></script>
+</body>
+</html>
